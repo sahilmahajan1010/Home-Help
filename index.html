@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HomeHelp | Professional Home Services</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <a href="#" class="logo">🏠 HomeHelp</a>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#helpers">Helpers</a>
+    <a href="#booking">Booking</a>
+    <a href="#dashboard">Dashboard</a>
+  </nav>
+  <button class="login-btn" onclick="showAuth()">Login / Register</button>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <span class="tag">YOUR HOME, OUR RESPONSIBILITY</span>
+    <h1>Find Trusted Helpers<br>For Your Home</h1>
+    <p>Book reliable home helpers for cleaning, cooking, laundry and more.</p>
+    <a href="#helpers" class="primary-btn">Explore Helpers</a>
+  </div>
+  <div class="hero-card">
+    <div class="hero-icon">🏡</div>
+    <h3>Home Services Made Easy</h3>
+    <p>Simple booking. Flexible hours. Convenient support.</p>
+  </div>
+</section>
+
+<section class="stats">
+  <div><h2>500+</h2><p>Happy Customers</p></div>
+  <div><h2>100+</h2><p>Available Helpers</p></div>
+  <div><h2>4.8★</h2><p>Demo Rating</p></div>
+</section>
+
+<section id="services">
+  <div class="section-heading">
+    <span>WHAT WE OFFER</span>
+    <h2>Our Services</h2>
+  </div>
+  <div class="service-grid">
+    <article class="service-card">
+      <div>🧹</div><h3>Cleaning</h3>
+      <p>Professional home cleaning assistance.</p>
+    </article>
+    <article class="service-card">
+      <div>🍳</div><h3>Cooking</h3>
+      <p>Get help with everyday cooking.</p>
+    </article>
+    <article class="service-card">
+      <div>👕</div><h3>Laundry</h3>
+      <p>Washing and folding clothes.</p>
+    </article>
+    <article class="service-card">
+      <div>🍽️</div><h3>Dishwashing</h3>
+      <p>Kitchen and utensil cleaning.</p>
+    </article>
+  </div>
+</section>
+
+<section id="helpers">
+  <div class="section-heading">
+    <span>MEET OUR TEAM</span>
+    <h2>Find Your Helper</h2>
+  </div>
+
+  <div class="search-bar">
+    <input id="helperSearch" placeholder="Search helper by name..." oninput="filterHelpers()">
+    <select id="helperFilter" onchange="filterHelpers()">
+      <option value="">All Services</option>
+      <option>Cleaning</option>
+      <option>Cooking</option>
+      <option>Laundry</option>
+      <option>Dishwashing</option>
+    </select>
+  </div>
+
+  <div class="helper-grid" id="helperGrid"></div>
+</section>
+
+<section id="booking">
+  <div class="section-heading">
+    <span>QUICK RESERVATION</span>
+    <h2>Book a Home Helper</h2>
+  </div>
+
+  <form id="bookingForm" class="main-form">
+    <input id="customerName" placeholder="Customer Name" required>
+    <input id="customerPhone" placeholder="Phone Number" type="tel"
+      pattern="[0-9]{10}" maxlength="10" required>
+
+    <select id="service" required>
+      <option value="">Select Service</option>
+      <option>Cleaning</option>
+      <option>Cooking</option>
+      <option>Laundry</option>
+      <option>Dishwashing</option>
+    </select>
+
+    <select id="helper" required>
+      <option value="">Select Helper</option>
+    </select>
+
+    <input type="date" id="date" required>
+    <input type="time" id="time" required>
+
+    <select id="duration">
+      <option value="2">2 Hours</option>
+      <option value="3">3 Hours</option>
+    </select>
+
+    <textarea id="address" placeholder="Full Address" required></textarea>
+
+    <div class="price-box">
+      Estimated demo price: <strong id="price">₹400</strong>
+    </div>
+
+    <button type="submit" class="primary-btn">Confirm Booking</button>
+  </form>
+</section>
+
+<section id="dashboard">
+  <div class="section-heading">
+    <span>YOUR ACTIVITY</span>
+    <h2>Dashboard</h2>
+  </div>
+
+  <div id="userInfo"></div>
+  <div class="dashboard-actions">
+    <button onclick="logout()" class="secondary-btn">Logout</button>
+  </div>
+  <div id="bookingList"></div>
+
+  <div id="adminPanel" hidden>
+    <h2>Admin Overview</h2>
+    <div class="stats">
+      <div><h2 id="totalUsers">0</h2><p>Users</p></div>
+      <div><h2 id="totalBookings">0</h2><p>Bookings</p></div>
+      <div><h2 id="pendingBookings">0</h2><p>Pending</p></div>
+    </div>
+    <div id="adminBookings"></div>
+  </div>
+</section>
+
+<section id="payment">
+  <div class="section-heading">
+    <span>DEMO CHECKOUT</span>
+    <h2>Payment Information</h2>
+  </div>
+  <div class="payment-card">
+    <h3>Convenient Payment Options</h3>
+    <p>Cash on completion (demo)</p>
+    <p>Online payment interface (demo only)</p>
+    <p>No real payment is collected on this website.</p>
+  </div>
+</section>
+
+<div id="authModal" class="modal" hidden>
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeAuth()">✕</button>
+    <h2>Welcome to HomeHelp</h2>
+
+    <div class="auth-tabs">
+      <button onclick="switchAuth('register')">Register</button>
+      <button onclick="switchAuth('login')">Login</button>
+    </div>
+
+    <form id="registerForm">
+      <input id="regName" placeholder="Full Name" required>
+      <input id="regEmail" type="email" placeholder="Email" required>
+      <input id="regPassword" type="password" placeholder="Password" minlength="6" required>
+      <select id="role">
+        <option value="customer">Customer</option>
+        <option value="helper">Helper</option>
+      </select>
+      <button class="primary-btn">Create Account</button>
+    </form>
+
+    <form id="loginForm" hidden>
+      <input id="loginEmail" type="email" placeholder="Email" required>
+      <input id="loginPassword" type="password" placeholder="Password" required>
+      <button class="primary-btn">Login</button>
+    </form>
+    <p id="authMessage"></p>
+  </div>
+</div>
+
+<footer>
+  <h2>🏠 HomeHelp</h2>
+  <p>Making your home life easier.</p>
+  <p>© 2026 HomeHelp. College Project Demo.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
